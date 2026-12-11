@@ -1,47 +1,69 @@
 :root {
-    --font-main: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-    
-    /* 极光流体多色源（封面调色板动态覆盖） */
-    --palette-c1: #4a90e2;
-    --palette-c2: #50e3c2;
-    --palette-c3: #b8e986;
-    --palette-c4: #7b92b2;
-    --palette-accent: #1abc9c;
-    --palette-glow: rgba(26, 188, 156, 0.45);
-    
-    --bg-gradient: radial-gradient(circle at 20% 20%, #e2eae7 0%, #cbd9d4 40%, #b7cac4 100%);
+    --font-main: Arial, "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* cj-online.uk 工业工程蓝 / 深海蓝 / 亮青 / 工业金 品牌色系 */
+    --cj-bg: #f7fafc;
+    --cj-bg-alt: #f4f8fb;
+    --cj-surface: #ffffff;
+    --cj-fg: #14212f;
+    --cj-heading: #112236;
+    --cj-muted: #5a6c7f;
+    --cj-subtle: #7b8da0;
+    --cj-brand: #0a5ca8;
+    --cj-brand-dark: #07365f;
+    --cj-navy: #08263f;
+    --cj-navy-deep: #062036;
+    --cj-brand-soft: #e6f3ff;
+    --cj-cyan: #28b7ff;
+    --cj-cyan-light: #78d5ff;
+    --cj-cyan-soft: #dff7ff;
+    --cj-gold: #ffcf3a;
+    --cj-gold-hover: #ffe27a;
+    --cj-line: #dbe5ee;
+    --cj-line-strong: #cddbe8;
+
+    /* 背景光晕色源（锁定品牌蓝青金色系，保持与主站视觉统一） */
+    --palette-c1: #0a5ca8;
+    --palette-c2: #28b7ff;
+    --palette-c3: #e6f3ff;
+    --palette-c4: #ffcf3a;
+    --palette-accent: #0a5ca8;
+    --palette-glow: rgba(10, 92, 168, 0.28);
+
+    --bg-gradient: linear-gradient(180deg, #08263f 0%, #0a3c6b 240px, #eaf3fa 240px, #f7fafc 100%);
     --bg-gradient-next: var(--bg-gradient);
 
-    /* Apple 拟态材质系统 - 深度通透与发光描边 */
-    --container-bg: rgba(255, 255, 255, 0.28);
-    --component-bg: rgba(255, 255, 255, 0.18);
-    --apple-glass-border: rgba(255, 255, 255, 0.45);
-    --apple-glass-border-top: rgba(255, 255, 255, 0.82);
-    --apple-glass-blur: blur(28px) saturate(200%);
-    --container-shadow: 0 24px 64px -12px rgba(0, 0, 0, 0.14), 0 0 1px 1px rgba(255, 255, 255, 0.45) inset;
-    --backdrop-blur: 24px;
+    /* 工业工程清晰材质系统 */
+    --container-bg: rgba(255, 255, 255, 0.96);
+    --component-bg: #ffffff;
+    --apple-glass-border: #dbe5ee;
+    --apple-glass-border-top: #cfe0ef;
+    --apple-glass-hover: #edf6ff;
+    --apple-glass-blur: blur(12px);
+    --container-shadow: 0 24px 60px -12px rgba(8, 38, 63, 0.22), 0 4px 16px -2px rgba(8, 38, 63, 0.08);
+    --backdrop-blur: 12px;
 
-    --text-color: #1d1d1f;
-    --text-secondary-color: rgba(60, 60, 67, 0.75);
-    --text-tertiary-color: rgba(60, 60, 67, 0.45);
+    --text-color: #14212f;
+    --text-secondary-color: #5a6c7f;
+    --text-tertiary-color: #7b8da0;
 
-    --primary-color: #10a37f;
-    --primary-color-dark: #0d8467;
-    --warning-color: #ff3b30;
-    --success-color: #34c759;
-    --success-color-hover: #2db34e;
+    --primary-color: #0a5ca8;
+    --primary-color-dark: #07365f;
+    --warning-color: #dc2626;
+    --success-color: #0a5ca8;
+    --success-color-hover: #07365f;
 
-    --item-hover-bg: rgba(16, 163, 127, 0.09);
-    --item-current-bg: rgba(16, 163, 127, 0.18);
-    --item-current-text: var(--text-color);
-    --border-color: rgba(255, 255, 255, 0.35);
+    --item-hover-bg: #edf6ff;
+    --item-current-bg: #e6f3ff;
+    --item-current-text: #062036;
+    --border-color: #dbe5ee;
 
-    --lyrics-highlight-bg: rgba(16, 163, 127, 0.12);
-    --lyrics-highlight-text: #0d8467;
-    --lyrics-highlight-shadow: rgba(16, 163, 127, 0.35);
+    --lyrics-highlight-bg: #e6f3ff;
+    --lyrics-highlight-text: #0a5ca8;
+    --lyrics-highlight-shadow: rgba(10, 92, 168, 0.18);
 
-    --scrollbar-thumb-bg: rgba(0, 0, 0, 0.18);
-    --scrollbar-track-bg: transparent;
+    --scrollbar-thumb-bg: #8fc3eb;
+    --scrollbar-track-bg: #edf6ff;
 
     --spring-snappy: cubic-bezier(0.16, 1, 0.3, 1);
     --spring-smooth: cubic-bezier(0.25, 1, 0.5, 1);
@@ -49,37 +71,40 @@
 }
 
 .dark-mode {
-    --palette-c1: #0e3029;
-    --palette-c2: #164e43;
-    --palette-c3: #1a6b5c;
-    --palette-c4: #0b1d19;
-    --palette-accent: #34d1b6;
-    --palette-glow: rgba(52, 209, 182, 0.4);
+    --palette-c1: #08263f;
+    --palette-c2: #0a5ca8;
+    --palette-c3: #28b7ff;
+    --palette-c4: #062036;
+    --palette-accent: #28b7ff;
+    --palette-glow: rgba(40, 183, 255, 0.36);
 
-    --bg-gradient: radial-gradient(circle at 20% 20%, #0d1e1c 0%, #071312 60%, #020606 100%);
+    --bg-gradient: linear-gradient(135deg, #062036 0%, #08263f 55%, #0a3c6b 100%);
 
-    --container-bg: rgba(18, 22, 28, 0.62);
-    --component-bg: rgba(255, 255, 255, 0.05);
-    --apple-glass-border: rgba(255, 255, 255, 0.12);
-    --apple-glass-border-top: rgba(255, 255, 255, 0.28);
-    --container-shadow: 0 36px 88px -18px rgba(0, 0, 0, 0.72), 0 0 1px 1px rgba(255, 255, 255, 0.1) inset;
+    --container-bg: rgba(6, 32, 54, 0.86);
+    --component-bg: rgba(255, 255, 255, 0.06);
+    --apple-glass-border: rgba(120, 213, 255, 0.22);
+    --apple-glass-border-top: rgba(120, 213, 255, 0.42);
+    --apple-glass-hover: rgba(40, 183, 255, 0.14);
+    --container-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(120, 213, 255, 0.15) inset;
 
-    --text-color: #f5f5f7;
-    --text-secondary-color: rgba(235, 235, 245, 0.72);
-    --text-tertiary-color: rgba(235, 235, 245, 0.42);
+    --text-color: #ffffff;
+    --text-secondary-color: #c9d8e6;
+    --text-tertiary-color: #9fb8cf;
 
-    --primary-color: #34d1b6;
-    --primary-color-dark: #28a992;
-    --item-hover-bg: rgba(52, 209, 182, 0.12);
-    --item-current-bg: rgba(52, 209, 182, 0.24);
-    --border-color: rgba(255, 255, 255, 0.1);
+    --primary-color: #28b7ff;
+    --primary-color-dark: #0a5ca8;
+    --item-hover-bg: rgba(40, 183, 255, 0.12);
+    --item-current-bg: rgba(40, 183, 255, 0.2);
+    --item-current-text: #ffffff;
+    --border-color: rgba(120, 213, 255, 0.2);
 
-    --lyrics-highlight-bg: rgba(52, 209, 182, 0.15);
-    --lyrics-highlight-text: #ffffff;
-    --lyrics-highlight-shadow: rgba(52, 209, 182, 0.5);
+    --lyrics-highlight-bg: rgba(40, 183, 255, 0.16);
+    --lyrics-highlight-text: #78d5ff;
+    --lyrics-highlight-shadow: rgba(40, 183, 255, 0.42);
 
-    --scrollbar-thumb-bg: rgba(255, 255, 255, 0.2);
-    --success-color-hover: #1f8a4f;
+    --scrollbar-thumb-bg: rgba(120, 213, 255, 0.35);
+    --scrollbar-track-bg: rgba(255, 255, 255, 0.04);
+    --success-color-hover: #0a5ca8;
 }
 
 .dark-mode .source-menu {
@@ -112,13 +137,18 @@ body {
     padding: clamp(12px, 2vw, 24px);
     box-sizing: border-box;
     color: var(--text-color);
-    transition: color 0.5s;
-    background-color: #06070a;
+    transition: color 0.35s ease;
+    background-color: #f7fafc;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Apple Music 沉浸式极光流体舞台 ──────────────────────────── */
+.dark-mode body,
+body.dark-mode {
+    background-color: #062036;
+}
+
+/* ─── cj-online.uk 深海蓝 Hero + 工业网格背景舞台 ──────────────── */
 .background-stage {
     position: fixed;
     inset: 0;
@@ -128,7 +158,11 @@ body {
     pointer-events: none;
     z-index: -2;
     overflow: hidden;
-    background: #080a0f;
+    background: #f7fafc;
+}
+
+.dark-mode .background-stage {
+    background: #062036;
 }
 
 .background-stage__layer {
@@ -163,10 +197,14 @@ body.background-transitioning .background-stage__layer--transition {
     width: 140%;
     height: 140%;
     overflow: hidden;
-    filter: blur(50px) saturate(140%);
+    filter: blur(68px) saturate(115%);
     pointer-events: none;
-    opacity: 0.85;
+    opacity: 0.24;
     transform: translateZ(0);
+}
+
+.dark-mode .aurora-mesh {
+    opacity: 0.42;
 }
 
 .aurora-orb {
@@ -238,10 +276,18 @@ body.background-transitioning .background-stage__layer--transition {
 .aurora-noise {
     position: absolute;
     inset: 0;
-    opacity: 0.035;
+    opacity: 1;
     pointer-events: none;
-    background-image: radial-gradient(rgba(255,255,255,0.7) 1px, transparent 0);
-    background-size: 28px 28px;
+    background-image:
+        linear-gradient(rgba(10, 92, 168, 0.055) 1px, transparent 0),
+        linear-gradient(90deg, rgba(10, 92, 168, 0.055) 1px, transparent 0);
+    background-size: 36px 36px;
+}
+
+.dark-mode .aurora-noise {
+    background-image:
+        linear-gradient(rgba(120, 213, 255, 0.06) 1px, transparent 0),
+        linear-gradient(90deg, rgba(120, 213, 255, 0.06) 1px, transparent 0);
 }
 
 .background-stage__glass-scrim {
@@ -249,11 +295,11 @@ body.background-transitioning .background-stage__layer--transition {
     inset: 0;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.01) 0%, rgba(0,0,0,0.18) 100%);
+    background: linear-gradient(180deg, rgba(8, 38, 63, 0.14) 0%, rgba(247, 250, 252, 0) 320px);
 }
 
 .dark-mode .background-stage__glass-scrim {
-    background: radial-gradient(circle at 50% 40%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.6) 100%);
+    background: radial-gradient(circle at 20% 20%, rgba(40, 183, 255, 0.1) 0%, rgba(6, 32, 54, 0.48) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
