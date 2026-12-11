@@ -1,12 +1,12 @@
 ﻿{
-  "name": "Solara",
-  "short_name": "Solara",
-  "description": "Solara Web Music Player",
+  "name": "浮世青衫的音乐空间",
+  "short_name": "浮世青衫的音乐空间",
+  "description": "浮世青衫的音乐空间 - 在线音乐播放器",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f7fafc",
+  "theme_color": "#07365f",
   "icons": [
     {
       "src": "/favicon.png",
