@@ -3,6 +3,37 @@
  * 配色基准：#f7fafc 冰白底 / #ffffff 纯白卡片 / #08263f 深海蓝 / #0a5ca8 工程蓝 / #28b7ff 亮青 / #ffcf3a 工业金
  */
 
+/* 锁定主站统一配色变量，防止封面动态取色脚本写入内联样式破坏整站视觉一致 */
+:root,
+html,
+body {
+    --primary-color: #0a5ca8 !important;
+    --primary-color-dark: #07365f !important;
+    --palette-c1: #0a5ca8 !important;
+    --palette-c2: #28b7ff !important;
+    --palette-c3: #e6f3ff !important;
+    --palette-c4: #ffcf3a !important;
+    --palette-accent: #0a5ca8 !important;
+    --palette-glow: rgba(10, 92, 168, 0.28) !important;
+    --bg-gradient: linear-gradient(180deg, #08263f 0%, #0a3c6b 240px, #eaf3fa 240px, #f7fafc 100%) !important;
+    --bg-gradient-next: linear-gradient(180deg, #08263f 0%, #0a3c6b 240px, #eaf3fa 240px, #f7fafc 100%) !important;
+}
+
+html.dark-mode,
+body.dark-mode,
+.dark-mode {
+    --primary-color: #28b7ff !important;
+    --primary-color-dark: #0a5ca8 !important;
+    --palette-c1: #08263f !important;
+    --palette-c2: #0a5ca8 !important;
+    --palette-c3: #28b7ff !important;
+    --palette-c4: #062036 !important;
+    --palette-accent: #28b7ff !important;
+    --palette-glow: rgba(40, 183, 255, 0.36) !important;
+    --bg-gradient: linear-gradient(135deg, #062036 0%, #08263f 55%, #0a3c6b 100%) !important;
+    --bg-gradient-next: linear-gradient(135deg, #062036 0%, #08263f 55%, #0a3c6b 100%) !important;
+}
+
 /* ─── 顶部品牌工具条（与 cj-online.uk 顶栏 #07365f 一脉相承） ─────── */
 .cj-top-bar {
     position: fixed;
@@ -182,7 +213,7 @@ html.desktop-view body.layout-compact .container {
 .header-center .warning {
     font-size: 11.5px;
     color: #7b8da0;
-    max-width: 44%;
+    max-width: 52%;
 }
 
 .dark-mode .header-center .warning {
