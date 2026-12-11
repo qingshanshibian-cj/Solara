@@ -1,16 +1,19 @@
 /**
- * Solara 主样式入口文件 (通过原生 @import 聚合模块化样式)
+ * 浮世青衫的音乐空间 - 主样式入口文件 (通过原生 @import 聚合模块化样式)
  */
 
 /* 1. 设计系统 Tokens 与主题材质 */
-@import url("tokens/theme.css");
+@import url("tokens/theme.css?v=20261211b");
 
 /* 2. 基础规范与舞台排版 */
-@import url("layout/base.css");
-@import url("layout/stage.css");
+@import url("layout/base.css?v=20261211b");
+@import url("layout/stage.css?v=20261211b");
 
 /* 3. 核心功能组件 */
-@import url("components/search.css");
-@import url("components/player-stage.css");
-@import url("components/controls.css");
-@import url("components/modals.css");
+@import url("components/search.css?v=20261211b");
+@import url("components/player-stage.css?v=20261211b");
+@import url("components/controls.css?v=20261211b");
+@import url("components/modals.css?v=20261211b");
+
+/* 4. cj-online.uk 主站统一视觉主题层 */
+@import url("cj-theme.css?v=20261211b");

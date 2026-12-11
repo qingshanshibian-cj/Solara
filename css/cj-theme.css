@@ -1,0 +1,684 @@
+/**
+ * 浮世青衫的音乐空间 · cj-online.uk 视觉统一主题层
+ * 配色基准：#f7fafc 冰白底 / #ffffff 纯白卡片 / #08263f 深海蓝 / #0a5ca8 工程蓝 / #28b7ff 亮青 / #ffcf3a 工业金
+ */
+
+/* ─── 顶部品牌工具条（与 cj-online.uk 顶栏 #07365f 一脉相承） ─────── */
+.cj-top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: #07365f;
+    border-bottom: 1px solid rgba(120, 213, 255, 0.22);
+    color: #ffffff;
+    z-index: 220;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    box-shadow: 0 2px 10px rgba(6, 32, 54, 0.24);
+}
+
+.cj-top-bar__inner {
+    width: min(1360px, 95vw);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+}
+
+.cj-top-bar__left {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e5f6ff;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cj-top-bar__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffcf3a;
+    box-shadow: 0 0 0 3px rgba(255, 207, 58, 0.24);
+    flex-shrink: 0;
+}
+
+.cj-top-bar__right {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+}
+
+.cj-top-bar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #dff7ff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(120, 213, 255, 0.35);
+    background: rgba(10, 92, 168, 0.35);
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.cj-top-bar__link:hover {
+    background: #ffcf3a;
+    border-color: #ffcf3a;
+    color: #062036;
+}
+
+html.desktop-view body {
+    padding-top: 52px;
+    padding-bottom: 18px;
+}
+
+html.mobile-view .cj-top-bar {
+    display: none;
+}
+
+/* ─── 主舞台容器：清晰工程圆角 + 顶蓝描边 + 细腻投影 ────────────── */
+html.desktop-view .container {
+    border-radius: 14px;
+    border: 1px solid #dbe5ee;
+    border-top: 3px solid #0a5ca8;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 24px 60px -12px rgba(8, 38, 63, 0.22), 0 4px 14px rgba(8, 38, 63, 0.08);
+    height: calc(100dvh - 76px);
+    max-height: 850px;
+}
+
+html.desktop-view .dark-mode .container,
+html.desktop-view body.dark-mode .container {
+    background: rgba(6, 32, 54, 0.88);
+    border: 1px solid rgba(120, 213, 255, 0.28);
+    border-top: 3px solid #28b7ff;
+    box-shadow: 0 32px 72px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(120, 213, 255, 0.12) inset;
+}
+
+html.desktop-view body.layout-compact .container {
+    border-radius: 16px;
+}
+
+/* ─── 头部品牌区：浮世青衫金徽 + 标题 + 青色标签 + 返回主站按钮 ───── */
+.header {
+    border-bottom: 1px solid #edf1f5;
+    padding: 0 4px 10px;
+    min-height: 52px;
+}
+
+.dark-mode .header {
+    border-bottom-color: rgba(120, 213, 255, 0.16);
+}
+
+.header-center {
+    right: 210px;
+}
+
+.header-brand-wrap {
+    gap: 10px;
+}
+
+.cj-brand-emblem {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffcf3a 0%, #f5b301 100%);
+    color: #062036;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(255, 207, 58, 0.35), 0 0 0 2px rgba(255, 207, 58, 0.2);
+    flex-shrink: 0;
+}
+
+.cj-brand-emblem svg {
+    width: 18px;
+    height: 18px;
+}
+
+.header-logo {
+    font-size: 1.32em;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: linear-gradient(135deg, #062036 10%, #0a5ca8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.dark-mode .header-logo {
+    background: linear-gradient(135deg, #ffffff 15%, #78d5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #dff7ff;
+    color: #062036;
+    border: 1px solid #28b7ff;
+    letter-spacing: 0.04em;
+}
+
+.dark-mode .header-badge {
+    background: rgba(40, 183, 255, 0.16);
+    color: #78d5ff;
+    border-color: rgba(120, 213, 255, 0.45);
+}
+
+.header-center .warning {
+    font-size: 11.5px;
+    color: #7b8da0;
+    max-width: 44%;
+}
+
+.dark-mode .header-center .warning {
+    color: #9fb8cf;
+}
+
+/* 紧凑视图标题与副标语防重叠 */
+body.layout-compact .header {
+    padding-bottom: 10px;
+    min-height: 54px;
+}
+
+body.layout-compact .header-center {
+    height: 54px;
+}
+
+body.layout-compact .header-brand-wrap {
+    top: 2px;
+}
+
+body.layout-compact .header-logo {
+    font-size: 1.18em;
+}
+
+body.layout-compact .cj-brand-emblem {
+    width: 28px;
+    height: 28px;
+}
+
+body.layout-compact .header-center .warning {
+    top: 35px;
+    max-width: 85%;
+}
+
+/* 头部右侧返回主站按钮（复用 cj-online.uk 轮廓按钮规范） */
+.header-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid #cddbe8;
+    background: #ffffff;
+    color: #0a5ca8;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+    box-sizing: border-box;
+}
+
+.header-home-link:hover {
+    border-color: #0a5ca8;
+    background: #e6f3ff;
+    color: #07365f;
+    transform: translateY(-1px);
+}
+
+.header-home-link svg {
+    width: 14px;
+    height: 14px;
+}
+
+.dark-mode .header-home-link {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(120, 213, 255, 0.35);
+    color: #78d5ff;
+}
+
+.dark-mode .header-home-link:hover {
+    background: rgba(40, 183, 255, 0.18);
+    border-color: #28b7ff;
+    color: #ffffff;
+}
+
+.theme-toggle-button {
+    border-radius: 6px;
+    border: 1px solid #cddbe8;
+    background: #f7fafc;
+    color: #23374d;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.theme-toggle-button:hover {
+    background: #e6f3ff;
+    border-color: #0a5ca8;
+    color: #0a5ca8;
+    box-shadow: 0 4px 12px rgba(10, 92, 168, 0.14);
+}
+
+.dark-mode .theme-toggle-button {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(120, 213, 255, 0.28);
+    color: #e5f6ff;
+}
+
+.dark-mode .theme-toggle-button:hover {
+    background: rgba(40, 183, 255, 0.18);
+    border-color: #28b7ff;
+    color: #ffffff;
+}
+
+/* ─── 搜索区：清晰工业白底 + 工程蓝搜索按钮 ─────────────────────── */
+.search-area,
+.search-area.spotlight-card {
+    border-radius: 10px;
+    background: #f4f8fb;
+    border: 1px solid #dbe5ee;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 1px 3px rgba(8, 38, 63, 0.05);
+}
+
+.dark-mode .search-area,
+.dark-mode .search-area.spotlight-card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(120, 213, 255, 0.22);
+}
+
+.search-input-wrapper {
+    border-radius: 6px;
+    background: #ffffff;
+    border: 1px solid #cddbe8;
+}
+
+.search-input-wrapper:focus-within {
+    background: #ffffff;
+    border-color: #0a5ca8;
+    box-shadow: 0 0 0 3px rgba(10, 92, 168, 0.15);
+}
+
+.dark-mode .search-input-wrapper {
+    background: rgba(6, 32, 54, 0.65);
+    border-color: rgba(120, 213, 255, 0.25);
+}
+
+.dark-mode .search-input-wrapper:focus-within {
+    background: rgba(6, 32, 54, 0.88);
+    border-color: #28b7ff;
+    box-shadow: 0 0 0 3px rgba(40, 183, 255, 0.2);
+}
+
+.source-select-btn {
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    border: 1px solid #cddbe8 !important;
+    color: #102c47 !important;
+    font-weight: 600 !important;
+}
+
+.source-select-btn:hover,
+.source-select-btn.active {
+    background: #e6f3ff !important;
+    border-color: #0a5ca8 !important;
+    color: #0a5ca8 !important;
+}
+
+.dark-mode .source-select-btn {
+    background: rgba(6, 32, 54, 0.65) !important;
+    border-color: rgba(120, 213, 255, 0.28) !important;
+    color: #e5f6ff !important;
+}
+
+.dark-mode .source-select-btn:hover,
+.dark-mode .source-select-btn.active {
+    background: rgba(40, 183, 255, 0.18) !important;
+    border-color: #28b7ff !important;
+    color: #ffffff !important;
+}
+
+.search-btn {
+    border-radius: 6px !important;
+    background: #0a5ca8 !important;
+    color: #ffffff !important;
+    border: 1px solid #0a5ca8 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 6px rgba(10, 92, 168, 0.22) !important;
+}
+
+.search-btn:hover:not(:disabled) {
+    background: #07365f !important;
+    border-color: #07365f !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(7, 54, 95, 0.28) !important;
+}
+
+.dark-mode .search-btn {
+    background: #0a5ca8 !important;
+    border-color: #28b7ff !important;
+}
+
+.dark-mode .search-btn:hover:not(:disabled) {
+    background: #28b7ff !important;
+    color: #062036 !important;
+}
+
+/* 下拉菜单：清晰白底 / 深海蓝底 */
+.source-menu,
+.quality-menu,
+.import-dropdown-menu {
+    border-radius: 8px !important;
+    background: #ffffff !important;
+    border: 1px solid #cfe0ef !important;
+    box-shadow: 0 12px 28px rgba(8, 38, 63, 0.14) !important;
+}
+
+.dark-mode .source-menu,
+.dark-mode .quality-menu,
+.dark-mode .import-dropdown-menu {
+    background: #08263f !important;
+    border: 1px solid rgba(120, 213, 255, 0.35) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+.source-menu-item.active,
+.source-menu-item:hover {
+    background: #e6f3ff !important;
+    color: #0a5ca8 !important;
+}
+
+.dark-mode .source-menu-item.active,
+.dark-mode .source-menu-item:hover {
+    background: rgba(40, 183, 255, 0.18) !important;
+    color: #78d5ff !important;
+}
+
+/* ─── 内容三栏卡片（封面 / 播放列表 / 歌词） ─────────────────────── */
+.cover-area,
+.playlist,
+.lyrics {
+    border-radius: 10px !important;
+    background: #f7fafc !important;
+    border: 1px solid #dbe5ee !important;
+    box-shadow: 0 1px 3px rgba(8, 38, 63, 0.05) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.dark-mode .cover-area,
+.dark-mode .playlist,
+.dark-mode .lyrics {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(120, 213, 255, 0.18) !important;
+    box-shadow: none !important;
+}
+
+.album-cover {
+    border-radius: 10px !important;
+    border: 1px solid #cfe0ef;
+    box-shadow: 0 14px 32px -8px rgba(8, 38, 63, 0.24) !important;
+}
+
+.dark-mode .album-cover {
+    border-color: rgba(120, 213, 255, 0.3);
+    box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.55) !important;
+}
+
+.album-cover img {
+    border-radius: 9px !important;
+}
+
+/* 播放列表 / 收藏列表选项卡：匹配 cj-online.uk 导航胶囊 */
+.playlist-tabs {
+    background: #edf3f8 !important;
+    border: 1px solid #dbe5ee !important;
+    border-radius: 8px !important;
+    padding: 3px !important;
+}
+
+.dark-mode .playlist-tabs {
+    background: rgba(6, 32, 54, 0.72) !important;
+    border-color: rgba(120, 213, 255, 0.22) !important;
+}
+
+.playlist-tab {
+    border-radius: 6px !important;
+    color: #33485f !important;
+    font-weight: 600 !important;
+}
+
+.playlist-tab.active {
+    background: #0a5ca8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(10, 92, 168, 0.25) !important;
+}
+
+.dark-mode .playlist-tab {
+    color: #c9d8e6 !important;
+}
+
+.dark-mode .playlist-tab.active {
+    background: #28b7ff !important;
+    color: #062036 !important;
+}
+
+/* 列表项：清晰层次 + 左侧工程蓝高亮条 */
+.playlist-item,
+.search-result-item {
+    border-radius: 8px !important;
+    border: 1px solid transparent;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease !important;
+}
+
+.playlist-item:hover,
+.search-result-item:hover {
+    background: #edf6ff !important;
+    border-color: #cfe0ef;
+}
+
+.playlist-item.current,
+.playlist-item.active {
+    background: #e6f3ff !important;
+    border-color: #a3d2f3 !important;
+    color: #062036 !important;
+    box-shadow: inset 3px 0 0 #0a5ca8;
+}
+
+.dark-mode .playlist-item:hover,
+.dark-mode .search-result-item:hover {
+    background: rgba(40, 183, 255, 0.12) !important;
+    border-color: rgba(120, 213, 255, 0.24);
+}
+
+.dark-mode .playlist-item.current,
+.dark-mode .playlist-item.active {
+    background: rgba(40, 183, 255, 0.2) !important;
+    border-color: rgba(40, 183, 255, 0.45) !important;
+    color: #ffffff !important;
+    box-shadow: inset 3px 0 0 #ffcf3a;
+}
+
+/* 歌词当前行高亮 */
+.lyrics-content > div.current {
+    background: #e6f3ff !important;
+    color: #0a5ca8 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(10, 92, 168, 0.1) !important;
+}
+
+.dark-mode .lyrics-content > div.current {
+    background: rgba(40, 183, 255, 0.16) !important;
+    color: #78d5ff !important;
+    box-shadow: 0 2px 12px rgba(40, 183, 255, 0.2) !important;
+}
+
+/* ─── 底部控制栏：深海蓝微衬 / 工业金主角播放键 / 亮青探索雷达 ───── */
+.controls {
+    border-radius: 10px !important;
+    background: #ffffff !important;
+    border: 1px solid #dbe5ee !important;
+    box-shadow: 0 6px 20px -6px rgba(8, 38, 63, 0.12) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+.dark-mode .controls {
+    background: rgba(8, 38, 63, 0.92) !important;
+    border: 1px solid rgba(120, 213, 255, 0.26) !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* 主角播放/暂停按钮：cj-online.uk 标志性工业金 #ffcf3a CTA */
+#playPauseBtn,
+.transport-button--play {
+    background: #ffcf3a !important;
+    color: #062036 !important;
+    box-shadow: 0 8px 20px rgba(255, 207, 58, 0.38), 0 0 0 3px rgba(255, 207, 58, 0.22) !important;
+}
+
+#playPauseBtn:hover,
+.transport-button--play:hover {
+    background: #ffe27a !important;
+    color: #062036 !important;
+    box-shadow: 0 10px 24px rgba(255, 207, 58, 0.5), 0 0 0 4px rgba(255, 207, 58, 0.3) !important;
+}
+
+/* 探索雷达按钮：cj-online.uk 标志性「技术交流·重点」亮青胶囊 */
+.controls button#loadOnlineBtn {
+    border-radius: 6px !important;
+    background: #dff7ff !important;
+    color: #062036 !important;
+    border: 1px solid #28b7ff !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(40, 183, 255, 0.16) !important;
+}
+
+.controls button#loadOnlineBtn:hover {
+    background: #0a5ca8 !important;
+    color: #ffffff !important;
+    border-color: #0a5ca8 !important;
+    box-shadow: 0 6px 16px rgba(10, 92, 168, 0.3) !important;
+}
+
+.dark-mode .controls button#loadOnlineBtn {
+    background: rgba(40, 183, 255, 0.16) !important;
+    color: #e5f6ff !important;
+    border-color: #28b7ff !important;
+}
+
+.dark-mode .controls button#loadOnlineBtn:hover {
+    background: #ffcf3a !important;
+    color: #062036 !important;
+    border-color: #ffcf3a !important;
+}
+
+.radar-ping-ring {
+    border-color: #28b7ff !important;
+}
+
+/* 音质选择按钮 */
+.quality-btn,
+#qualityToggleBtn {
+    border-radius: 6px !important;
+    border: 1px solid #cddbe8 !important;
+    background: #f7fafc !important;
+    color: #0a5ca8 !important;
+    font-weight: 700 !important;
+}
+
+.quality-btn:hover,
+#qualityToggleBtn:hover {
+    background: #e6f3ff !important;
+    border-color: #0a5ca8 !important;
+}
+
+.dark-mode .quality-btn,
+.dark-mode #qualityToggleBtn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(120, 213, 255, 0.3) !important;
+    color: #78d5ff !important;
+}
+
+/* ─── 设置弹窗与登录页风格同步 ─────────────────────────────────── */
+.settings-modal,
+.settings-dialog,
+.modal-content {
+    border-radius: 12px !important;
+    border: 1px solid #cfe0ef !important;
+}
+
+.dark-mode .settings-modal,
+.dark-mode .settings-dialog,
+.dark-mode .modal-content {
+    background: #08263f !important;
+    border-color: rgba(120, 213, 255, 0.3) !important;
+}
+
+.login-page .login-card {
+    border-radius: 14px !important;
+    border: 1px solid #dbe5ee !important;
+    border-top: 3px solid #0a5ca8 !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.dark-mode .login-page .login-card,
+body.dark-mode.login-page .login-card {
+    background: rgba(6, 32, 54, 0.9) !important;
+    border: 1px solid rgba(120, 213, 255, 0.3) !important;
+    border-top: 3px solid #28b7ff !important;
+}
+
+.login-page .btn-submit {
+    border-radius: 8px !important;
+    background: #ffcf3a !important;
+    color: #062036 !important;
+    font-weight: 800 !important;
+    box-shadow: 0 10px 24px rgba(255, 207, 58, 0.32) !important;
+}
+
+.login-page .btn-submit:hover {
+    background: #ffe27a !important;
+}
+
+/* ─── 移动端适配（保持清爽并同步主站品牌色） ─────────────────────── */
+html.mobile-view .mobile-toolbar__title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #062036;
+    letter-spacing: 0.02em;
+}
+
+html.mobile-view.dark-mode .mobile-toolbar__title,
+html.mobile-view .dark-mode .mobile-toolbar__title {
+    color: #ffffff;
+}
+
+/* 窄桌面视口适配，避免头部文字挤占 */
+@media (max-width: 1120px) {
+    .header-center .warning {
+        display: none;
+    }
+    .header-center {
+        right: 196px;
+    }
+}
