@@ -303,25 +303,43 @@ export async function playSong(song, options = {}, state, dom, callbacks = {}, d
             }
         }
 
-        // 2. 未命中或重试时，发起实际网络请求
+        // 2. 未命中或重试时，发起实际网络请求（高音质无直链时自动尝试降级音质）
         if (!originalAudioUrl) {
-            let audioUrl = API.getSongUrl(song, quality);
-            if (isRetry) {
-                audioUrl += '&nocache=true';
-                log(`[音频重试] 正在通过非缓存链路重试请求...`);
-            }
-            log(`[音频解析] 请求接口: ${audioUrl}`);
+            const candidateQualities = Array.from(new Set([String(quality), "320", "192", "128"]));
+            let lastFetchError = null;
 
-            const audioData = await API.fetchJson(audioUrl);
-            if (myToken !== currentPlaybackToken) {
-                return;
+            for (const candidateQuality of candidateQualities) {
+                let audioUrl = API.getSongUrl(song, candidateQuality);
+                if (isRetry) {
+                    audioUrl += '&nocache=true';
+                    log(`[音频重试] 正在通过非缓存链路重试请求 (${candidateQuality}k)...`);
+                }
+                log(`[音频解析] 请求接口: ${audioUrl}`);
+
+                try {
+                    const audioData = await API.fetchJson(audioUrl);
+                    if (myToken !== currentPlaybackToken) {
+                        return;
+                    }
+
+                    if (audioData && audioData.url) {
+                        originalAudioUrl = audioData.url;
+                        break;
+                    }
+                    log(`[音频降级] ${candidateQuality}k 暂无可用直链，尝试下一档音质...`);
+                } catch (err) {
+                    lastFetchError = err;
+                    if (myToken !== currentPlaybackToken) {
+                        return;
+                    }
+                    break;
+                }
             }
 
-            if (!audioData || !audioData.url) {
-                throw new Error('无法获取音频播放地址');
+            if (!originalAudioUrl) {
+                throw lastFetchError || new Error('无法获取音频播放地址');
             }
 
-            originalAudioUrl = audioData.url;
             // 存入短期缓存（15分钟有效）
             audioUrlMemoryCache.set(cacheKey, {
                 url: originalAudioUrl,
@@ -593,20 +611,29 @@ export async function downloadSong(song, quality = "320", dom = null) {
     try {
         showNotification("正在准备下载...", "info", dom);
 
-        const audioUrl = API.getSongUrl(song, quality);
-        const audioData = await API.fetchJson(audioUrl);
+        const candidateQualities = Array.from(new Set([String(quality), "320", "192", "128"]));
+        let resolvedUrl = null;
+        let resolvedQuality = String(quality);
 
-        if (audioData && audioData.url) {
-            const proxiedAudioUrl = buildAudioProxyUrl(audioData.url);
-            const preferredAudioUrl = preferHttpsUrl(audioData.url);
-            const downloadUrl = proxiedAudioUrl || preferredAudioUrl || audioData.url;
+        for (const candidateQuality of candidateQualities) {
+            const audioUrl = API.getSongUrl(song, candidateQuality);
+            const audioData = await API.fetchJson(audioUrl);
+            if (audioData && audioData.url) {
+                resolvedUrl = audioData.url;
+                resolvedQuality = candidateQuality;
+                break;
+            }
+        }
 
-            const link = document.createElement("a");
-            link.href = downloadUrl;
-            const preferredExtension = quality === "999" ? "flac" : quality === "740" ? "ape" : "mp3";
+        if (resolvedUrl) {
+            const proxiedAudioUrl = buildAudioProxyUrl(resolvedUrl);
+            const preferredAudioUrl = preferHttpsUrl(resolvedUrl);
+            const downloadUrl = proxiedAudioUrl || preferredAudioUrl || resolvedUrl;
+
+            const preferredExtension = resolvedQuality === "999" ? "flac" : resolvedQuality === "740" ? "ape" : "mp3";
             const fileExtension = (() => {
                 try {
-                    const url = new URL(audioData.url);
+                    const url = new URL(resolvedUrl);
                     const pathname = url.pathname || "";
                     const match = pathname.match(/\.([a-z0-9]+)$/i);
                     if (match) return match[1];
@@ -615,11 +642,38 @@ export async function downloadSong(song, quality = "320", dom = null) {
                 }
                 return preferredExtension;
             })();
-            link.download = `${song.name} - ${Array.isArray(song.artist) ? song.artist.join(", ") : song.artist}.${fileExtension}`;
-            link.target = "_blank";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
+            const rawArtist = Array.isArray(song.artist) ? song.artist.join(", ") : (song.artist || "未知歌手");
+            const safeFilename = `${song.name || "music"} - ${rawArtist}.${fileExtension}`.replace(/[\\/:*?"<>|]/g, "_");
+
+            let triggeredBlobDownload = false;
+            try {
+                const fileResponse = await fetch(downloadUrl);
+                if (fileResponse.ok) {
+                    const blob = await fileResponse.blob();
+                    const blobUrl = URL.createObjectURL(blob);
+                    const link = document.createElement("a");
+                    link.href = blobUrl;
+                    link.download = safeFilename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                    setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+                    triggeredBlobDownload = true;
+                }
+            } catch (blobError) {
+                console.warn("Blob 下载受限，回退到直接链接下载:", blobError);
+            }
+
+            if (!triggeredBlobDownload) {
+                const link = document.createElement("a");
+                link.href = downloadUrl;
+                link.download = safeFilename;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
 
             showNotification("下载已开始", "success", dom);
         } else {
