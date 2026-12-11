@@ -163,60 +163,15 @@ export function applyDynamicGradient(state, dom, options = {}) {
     const defaults = themeDefaults[mode];
     const immediate = Boolean(options.immediate);
 
-    let targetGradient = defaults.gradient || "";
-    let targetColors = isDark
-        ? ["#0e3029", "#164e43", "#1a6b5c", "#0b1d19", "#34d1b6"]
-        : ["#4a90e2", "#50e3c2", "#b8e986", "#7b92b2", "#1abc9c"];
-    let targetTokens = defaults;
-
-    const palette = state.dynamicPalette;
-    if (palette && palette.gradients) {
-        const gradients = palette.gradients;
-        let gradientMode = mode;
-        let gradientInfo = gradients[gradientMode] || null;
-
-        if (!gradientInfo) {
-            const fallbackModes = gradientMode === "dark" ? ["light"] : ["dark"];
-            for (const candidate of fallbackModes) {
-                if (gradients[candidate]) {
-                    gradientMode = candidate;
-                    gradientInfo = gradients[candidate];
-                    break;
-                }
-            }
-            if (!gradientInfo) {
-                const availableModes = Object.keys(gradients);
-                if (availableModes.length) {
-                    const candidate = availableModes[0];
-                    gradientMode = candidate;
-                    gradientInfo = gradients[candidate];
-                }
-            }
-        }
-
-        if (gradientInfo && gradientInfo.gradient) {
-            targetGradient = gradientInfo.gradient;
-        }
-
-        if (gradientInfo && Array.isArray(gradientInfo.colors) && gradientInfo.colors.length >= 3) {
-            const colors = gradientInfo.colors;
-            const accent = palette.accentColor || palette.baseColor || colors[0];
-            targetColors = [
-                colors[0],
-                colors[1],
-                colors[2],
-                palette.averageColor || colors[0],
-                accent
-            ];
-        }
-
-        if (palette.tokens) {
-            targetTokens = palette.tokens[gradientMode] || palette.tokens[mode] || defaults;
-        }
-    }
+    // 锁定 cj-online.uk 主站统一配色（避免封面取色把整站染成与主站冲突的橙/棕/紫色）
+    const targetGradient = defaults.gradient || "";
+    const targetColors = isDark
+        ? ["#08263f", "#0a5ca8", "#28b7ff", "#062036", "#28b7ff"]
+        : ["#0a5ca8", "#28b7ff", "#e6f3ff", "#ffcf3a", "#0a5ca8"];
+    const targetTokens = defaults;
 
     const syncSystemThemeColor = () => {
-        const themeColor = isDark ? "#06070a" : "#f5f7fa";
+        const themeColor = isDark ? "#062036" : (window.__SOLARA_IS_MOBILE ? "#f7fafc" : "#07365f");
         try {
             let metaTheme = document.getElementById("metaThemeColor") || document.querySelector('meta[name="theme-color"]');
             if (!metaTheme) {
