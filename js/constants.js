@@ -20,7 +20,6 @@ export const EXPLORE_RADAR_GENRES = [
 
 export const SOURCE_OPTIONS = [
     { value: "netease", label: "网易云音乐" },
-    { value: "kuwo", label: "酷我音乐" },
     { value: "joox", label: "JOOX音乐" },
     { value: "bilibili", label: "哔哩哔哩" }
 ];
@@ -98,8 +97,64 @@ export const themeDefaults = {
     }
 };
 
+const DIRECT_API_BASE_URL = "https://music-api.gdstudio.xyz/api.php";
+
+function buildDirectApiUrl(url) {
+    try {
+        const parsed = new URL(url, window.location.origin);
+        if (parsed.pathname !== API.baseUrl || !parsed.searchParams.has("types") || parsed.searchParams.has("target")) {
+            return null;
+        }
+        const directUrl = new URL(DIRECT_API_BASE_URL);
+        parsed.searchParams.forEach((value, key) => {
+            if (key === "target" || key === "callback" || key === "s" || key === "nocache") {
+                return;
+            }
+            directUrl.searchParams.set(key, value);
+        });
+        return directUrl.toString();
+    } catch {
+        return null;
+    }
+}
+
+async function fetchJsonEndpoint(targetUrl, debugLogger = null, isDirect = false) {
+    const response = await fetch(targetUrl, {
+        headers: {
+            "Accept": "application/json",
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    if (typeof debugLogger === "function") {
+        const urlObj = new URL(targetUrl, window.location.origin);
+        const type = urlObj.searchParams.get("types") || "未知接口";
+        if (isDirect) {
+            debugLogger(`[直连接口] 拉取接口数据: ${type}`);
+        } else {
+            const cacheStatus = response.headers.get("X-Cache-Status");
+            if (cacheStatus === "HIT") {
+                debugLogger(`[边缘缓存] 命中接口数据: ${type}`);
+            } else if (cacheStatus === "MISS") {
+                debugLogger(`[穿透回源] 拉取接口数据: ${type}`);
+            }
+        }
+    }
+
+    const text = await response.text();
+    try {
+        return JSON.parse(text);
+    } catch (parseError) {
+        console.warn("JSON parse failed, returning raw text", parseError);
+        return text;
+    }
+}
+
 /**
- * 核心后端 API 代理接口
+ * 核心后端 API 代理接口（优先直连避免共享代理 IP 限流，失败自动回退 /proxy）
  */
 export const API = {
     baseUrl: "/proxy",
@@ -109,35 +164,20 @@ export const API = {
     },
 
     fetchJson: async (url, debugLogger = null) => {
-        try {
-            const response = await fetch(url, {
-                headers: {
-                    "Accept": "application/json",
-                },
-            });
-
-            if (!response.ok) {
-                throw new Error(`Request failed with status ${response.status}`);
-            }
-
-            const cacheStatus = response.headers.get("X-Cache-Status");
-            if (cacheStatus && typeof debugLogger === "function") {
-                const urlObj = new URL(url, window.location.origin);
-                const type = urlObj.searchParams.get("types") || "未知接口";
-                if (cacheStatus === "HIT") {
-                    debugLogger(`[边缘缓存] 命中接口数据: ${type}`);
-                } else if (cacheStatus === "MISS") {
-                    debugLogger(`[穿透回源] 拉取接口数据: ${type}`);
+        const directUrl = buildDirectApiUrl(url);
+        if (directUrl) {
+            try {
+                return await fetchJsonEndpoint(directUrl, debugLogger, true);
+            } catch (directError) {
+                console.warn("Direct API request failed, falling back to /proxy:", directError);
+                if (typeof debugLogger === "function") {
+                    debugLogger(`[接口降级] 直连失败(${directError.message})，回退 /proxy`);
                 }
             }
+        }
 
-            const text = await response.text();
-            try {
-                return JSON.parse(text);
-            } catch (parseError) {
-                console.warn("JSON parse failed, returning raw text", parseError);
-                return text;
-            }
+        try {
+            return await fetchJsonEndpoint(url, debugLogger, false);
         } catch (error) {
             console.error("API request error:", error);
             throw error;
@@ -232,17 +272,23 @@ export const API = {
 
     getSongUrl: (song, quality = "320") => {
         const signature = API.generateSignature();
-        return `${API.baseUrl}?types=url&id=${song.id}&source=${song.source || "netease"}&br=${quality}&s=${signature}`;
+        const id = encodeURIComponent(song.url_id || song.id);
+        const source = encodeURIComponent(song.source || "netease");
+        return `${API.baseUrl}?types=url&id=${id}&source=${source}&br=${encodeURIComponent(quality)}&s=${signature}`;
     },
 
     getLyric: (song) => {
         const signature = API.generateSignature();
-        return `${API.baseUrl}?types=lyric&id=${song.lyric_id || song.id}&source=${song.source || "netease"}&s=${signature}`;
+        const id = encodeURIComponent(song.lyric_id || song.id);
+        const source = encodeURIComponent(song.source || "netease");
+        return `${API.baseUrl}?types=lyric&id=${id}&source=${source}&s=${signature}`;
     },
 
     getPicUrl: (song) => {
         const signature = API.generateSignature();
-        return `${API.baseUrl}?types=pic&id=${song.pic_id}&source=${song.source || "netease"}&size=300&s=${signature}`;
+        const id = encodeURIComponent(song.pic_id || "");
+        const source = encodeURIComponent(song.source || "netease");
+        return `${API.baseUrl}?types=pic&id=${id}&source=${source}&size=300&s=${signature}`;
     }
 };
 
