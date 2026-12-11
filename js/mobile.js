@@ -6,7 +6,7 @@
 import { $, updateMobileOverlayScrim } from "./mobile/core.js";
 import { openMobileSearch, closeMobileSearch, toggleMobileSearch } from "./mobile/search.js";
 import { openMobilePanel, closeMobilePanel, toggleMobilePanel, switchMobilePanelTab, closeAllMobileOverlays } from "./mobile/sheet.js";
-import { toggleMobileLyrics, initMobileLyricsInteractions } from "./mobile/stage.js";
+import { toggleMobileLyrics, initMobileLyricsInteractions } from "./mobile/stage.js?v=20261211d";
 import { initBottomSheetGestures, initSearchPanelGestures } from "./mobile/gestures.js";
 import { bindMobileToolbar } from "./mobile/toolbar.js";
 
