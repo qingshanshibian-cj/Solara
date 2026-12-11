@@ -76,7 +76,7 @@ export function initMediaSession(state, dom, actions = {}) {
         }
 
         const song = state.currentSong;
-        const title = song.name || dom.currentSongTitle?.textContent || 'Solara';
+        const title = song.name || dom.currentSongTitle?.textContent || '浮世青衫的音乐空间';
         const artist = song.artist || dom.currentSongArtist?.textContent || '';
         const artworkUrl = state.currentArtworkUrl || '';
 
