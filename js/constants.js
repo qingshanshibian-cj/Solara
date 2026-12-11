@@ -98,6 +98,26 @@ export const themeDefaults = {
 };
 
 const DIRECT_API_BASE_URL = "https://music-api.gdstudio.xyz/api.php";
+const DIRECT_MIN_INTERVAL_MS = 280;
+let directRequestChain = Promise.resolve();
+let lastDirectRequestAt = 0;
+
+function sleep(ms) {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function enqueueDirectFetch(task) {
+    const run = directRequestChain.then(async () => {
+        const elapsed = Date.now() - lastDirectRequestAt;
+        if (elapsed < DIRECT_MIN_INTERVAL_MS) {
+            await sleep(DIRECT_MIN_INTERVAL_MS - elapsed);
+        }
+        lastDirectRequestAt = Date.now();
+        return task();
+    });
+    directRequestChain = run.catch(() => {});
+    return run;
+}
 
 function buildDirectApiUrl(url) {
     try {
@@ -119,11 +139,21 @@ function buildDirectApiUrl(url) {
 }
 
 async function fetchJsonEndpoint(targetUrl, debugLogger = null, isDirect = false) {
-    const response = await fetch(targetUrl, {
-        headers: {
-            "Accept": "application/json",
-        },
-    });
+    const fetchInit = isDirect
+        ? {
+            credentials: "omit",
+            referrerPolicy: "no-referrer",
+            headers: {
+                "Accept": "application/json",
+            },
+        }
+        : {
+            headers: {
+                "Accept": "application/json",
+            },
+        };
+
+    const response = await fetch(targetUrl, fetchInit);
 
     if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}`);
@@ -154,7 +184,7 @@ async function fetchJsonEndpoint(targetUrl, debugLogger = null, isDirect = false
 }
 
 /**
- * 核心后端 API 代理接口（优先直连避免共享代理 IP 限流，失败自动回退 /proxy）
+ * 核心后端 API 代理接口（优先直连并平滑限速避免 429，失败自动重试后回退 /proxy）
  */
 export const API = {
     baseUrl: "/proxy",
@@ -166,12 +196,18 @@ export const API = {
     fetchJson: async (url, debugLogger = null) => {
         const directUrl = buildDirectApiUrl(url);
         if (directUrl) {
-            try {
-                return await fetchJsonEndpoint(directUrl, debugLogger, true);
-            } catch (directError) {
-                console.warn("Direct API request failed, falling back to /proxy:", directError);
-                if (typeof debugLogger === "function") {
-                    debugLogger(`[接口降级] 直连失败(${directError.message})，回退 /proxy`);
+            for (let attempt = 0; attempt < 2; attempt++) {
+                try {
+                    return await enqueueDirectFetch(() => fetchJsonEndpoint(directUrl, debugLogger, true));
+                } catch (directError) {
+                    if (attempt === 0) {
+                        await sleep(700);
+                        continue;
+                    }
+                    console.warn("Direct API request failed, falling back to /proxy:", directError);
+                    if (typeof debugLogger === "function") {
+                        debugLogger(`[接口降级] 直连失败(${directError.message})，回退 /proxy`);
+                    }
                 }
             }
         }
