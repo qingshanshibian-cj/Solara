@@ -372,7 +372,7 @@ export function exportFavorites(state, dom) {
         const url = URL.createObjectURL(blob);
         const link = document.createElement("a");
         link.href = url;
-        link.download = `Solara_Favorites_${new Date().toISOString().slice(0, 10)}.json`;
+        link.download = `浮世青衫的音乐空间_收藏列表_${new Date().toISOString().slice(0, 10)}.json`;
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
