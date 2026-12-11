@@ -30,6 +30,7 @@ export function toggleMobileLyrics(forceState = null) {
 
     const lyricsContainer = $("mobileInlineLyrics");
     if (lyricsContainer) {
+        lyricsContainer.setAttribute("aria-hidden", willOpen ? "false" : "true");
         lyricsContainer.style.transform = "";
         lyricsContainer.style.transition = "";
     }
